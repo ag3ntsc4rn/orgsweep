@@ -1,0 +1,68 @@
+[project]
+name = "orgsweep"
+version = "0.1.0"
+description = "Check a GitHub organization for what an attacker left behind: rogue runners, deploy keys, webhooks, apps, backdoor workflows and audit-log events."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Ag3nt Sc4rn" }]
+requires-python = ">=3.11"
+keywords = ["security", "incident-response", "github", "supply-chain", "github-actions", "audit-log", "forensics"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: System Administrators",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Operating System :: OS Independent",
+    "Typing :: Typed",
+    "Topic :: Security",
+    "Topic :: System :: Systems Administration",
+]
+dependencies = [
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+    "rich>=13.7",
+    "typer>=0.12",
+]
+
+[project.urls]
+Homepage = "https://github.com/ag3ntsc4rn/orgsweep"
+Issues = "https://github.com/ag3ntsc4rn/orgsweep/issues"
+Changelog = "https://github.com/ag3ntsc4rn/orgsweep/blob/main/CHANGELOG.md"
+
+[project.scripts]
+orgsweep = "orgsweep.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "mypy>=1.11",
+    "pre-commit>=3.7",
+    "ruff>=0.6",
+    "types-pyyaml>=6.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.8,<0.14"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+# The formatter keeps code within line-length; long string literals are left alone.
+ignore = ["E501"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

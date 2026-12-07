@@ -1,0 +1,42 @@
+name: Bug report
+description: Something isn't working as documented, or a finding is wrong.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ways to bypass detection are security issues: report them privately (see SECURITY.md).
+        Remove tokens, internal org names and anything else you wouldn't post publicly.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The command you ran, and the API data involved if you can share it (redacted).
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: orgsweep version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Python version and OS
+      placeholder: "Python 3.13, macOS 26, github.com (or GHES 3.x)"
+  - type: textarea
+    id: output
+    attributes:
+      label: Output (preferably with --format json, redacted)
+      render: text

@@ -1,0 +1,42 @@
+{
+  "_comment": "Indicators left in GitHub organizations by known campaigns. Patterns are Python regexes matched case-insensitively against the whole value. Every entry needs a public source.",
+  "campaigns": [
+    {
+      "id": "shai-hulud-1",
+      "name": "Shai-Hulud (npm worm, first wave, Sep 2025)",
+      "references": [
+        "https://socket.dev/glossary/shai-hulud",
+        "https://research.splunk.com/stories/npm_supply_chain_compromise/"
+      ],
+      "repo_names": ["shai-hulud"],
+      "repo_descriptions": [".*shai-hulud.*"],
+      "workflow_files": ["shai-hulud-workflow\\.ya?ml", "shai-hulud\\.ya?ml"],
+      "runner_names": []
+    },
+    {
+      "id": "shai-hulud-2",
+      "name": "Sha1-Hulud: The Second Coming (npm worm, Nov 2025)",
+      "references": [
+        "https://www.microsoft.com/en-us/security/blog/2025/12/09/shai-hulud-2-0-guidance-for-detecting-investigating-and-defending-against-the-supply-chain-attack/",
+        "https://www.zscaler.com/blogs/security-research/shai-hulud-v2-poses-risk-npm-supply-chain",
+        "https://expel.com/blog/the-second-coming-of-shai-hulud/"
+      ],
+      "repo_names": [],
+      "repo_descriptions": [".*sha1-hulud.*"],
+      "workflow_files": ["formatter_[^/]*\\.ya?ml"],
+      "runner_names": ["sha1hulud.*"]
+    },
+    {
+      "id": "s1ngularity",
+      "name": "s1ngularity (Nx build system compromise, Aug 2025)",
+      "references": [
+        "https://www.wiz.io/blog/s1ngularity-supply-chain-attack",
+        "https://www.kaspersky.com/blog/nx-build-s1ngularity-supply-chain-attack/54223/"
+      ],
+      "repo_names": ["s1ngularity-repository(-.*)?"],
+      "repo_descriptions": [],
+      "workflow_files": [],
+      "runner_names": []
+    }
+  ]
+}

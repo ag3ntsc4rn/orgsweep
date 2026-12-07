@@ -1,0 +1,28 @@
+name: New indicator or check
+description: A campaign artefact or persistence technique orgsweep should look for.
+title: "ioc: "
+labels: ["indicator"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If this is a technique orgsweep misses and attackers are using now, consider reporting it
+        privately first (see SECURITY.md).
+  - type: textarea
+    id: what
+    attributes:
+      label: What should orgsweep find?
+      description: Runner names, repository names, workflow files, webhook hosts, audit-log events...
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Public sources
+      description: Write-ups that document the indicator. Every indicator needs at least one.
+    validations:
+      required: true
+  - type: textarea
+    id: false-positives
+    attributes:
+      label: Could it match something legitimate?

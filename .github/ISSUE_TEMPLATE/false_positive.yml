@@ -1,0 +1,34 @@
+name: False positive
+description: A finding that flags something legitimate.
+title: "fp: "
+labels: ["false-positive"]
+body:
+  - type: input
+    id: rule
+    attributes:
+      label: Rule id
+      description: The id shown in brackets in table output, or "rule" in JSON output.
+      placeholder: "webhook.exfil-host"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: The finding
+      description: The finding's JSON (from --format json), with anything sensitive redacted.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it legitimate?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: orgsweep version
+      placeholder: "0.1.0"
+    validations:
+      required: true
